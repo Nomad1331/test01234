@@ -2,6 +2,47 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [2.0.0] - 2025-12-13
+
+### Added - Phase 1: Multiplayer Foundation
+- **Authentication System**: Full login/signup functionality
+  - Email/password authentication with validation
+  - Discord OAuth integration for gaming-themed login
+  - Beautiful auth page matching Solo Leveling aesthetic
+  - Form validation using Zod schemas
+  
+- **Cloud Player Profiles**: Supabase database integration
+  - `profiles` table linked to auth.users
+  - `player_stats` table (cloud version of localStorage)
+  - `user_roles` table for secure role management
+  - Auto-creation of profile/stats on signup via database trigger
+  
+- **User Menu Component**: Account management in header
+  - Sign in/out functionality
+  - Privacy toggle (public/private profile)
+  - Sync local progress to cloud button
+  - Avatar with initials display
+  
+- **Cloud Sync System**: localStorage ↔ cloud synchronization
+  - Migrate existing localStorage progress on first login
+  - Real-time sync of player stats to Supabase
+  - Profile privacy settings (public by default, opt-out in settings)
+
+- **Row Level Security**: Secure data access policies
+  - Public profiles viewable by everyone
+  - Private profiles only visible to owner
+  - Player stats visibility tied to profile privacy
+  - User roles for future admin features
+
+### Technical
+- Created `src/contexts/AuthContext.tsx` - Authentication state management
+- Created `src/pages/Auth.tsx` - Login/signup page with tabs
+- Created `src/hooks/useCloudSync.ts` - Cloud synchronization logic
+- Created `src/components/UserMenu.tsx` - Account dropdown menu
+- Updated `src/App.tsx` - Added AuthProvider and /auth route
+- Updated `src/components/AppSidebar.tsx` - Added UserMenu to header
+- Database tables: profiles, player_stats, user_roles with RLS
+
 ## [1.28.9] - 2025-12-12
 
 ### Fixed
