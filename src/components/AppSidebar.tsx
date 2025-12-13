@@ -8,6 +8,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { UserMenu } from "@/components/UserMenu";
 
 const navItems = [
   { to: "/", label: "Awakening", icon: Zap },
@@ -108,7 +109,8 @@ export function AppSidebar({ onOpenChangelog }: AppSidebarProps) {
               </h1>
             </div>
             
-            {/* Removed page name indicator per user request */}
+            {/* User Menu */}
+            <UserMenu />
           </div>
         </div>
       </header>
