@@ -2,6 +2,29 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [2.1.0] - 2025-12-13
+
+### Added - Phase 2: Leaderboards
+- **Hunter Rankings Page**: Compete with hunters worldwide
+  - 🌍 **Global Rankings**: All-time leaderboard showing top 100 hunters
+  - 📅 **Weekly Rankings**: Resets every Monday for fresh competition
+  - 🏅 **Rank-based Rankings**: Compete within your rank tier (E vs E, S vs S, etc.)
+  - **Multiple Sort Options**: Rank by Level, Total XP, or Power
+  - **Your Position Highlighted**: See where you stand among other hunters
+  - Click to view other hunters' public profiles (future feature)
+  
+- **Leaderboard Features**:
+  - Gold/Silver/Bronze medals for top 3 positions
+  - Current user highlighted with special styling
+  - Responsive design for mobile and desktop
+  - Call-to-action for non-logged users to join
+
+### Technical
+- Created `src/pages/Leaderboard.tsx` - Full leaderboard implementation
+- Added `/leaderboard` route to `src/App.tsx`
+- Added Leaderboard nav item to `src/components/AppSidebar.tsx`
+- Uses existing `player_stats` and `profiles` tables with RLS
+
 ## [2.0.0] - 2025-12-13
 
 ### Added - Phase 1: Multiplayer Foundation
