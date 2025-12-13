@@ -52,6 +52,108 @@ export type Database = {
           },
         ]
       }
+      player_stats: {
+        Row: {
+          agility: number
+          available_points: number
+          created_at: string | null
+          credits: number
+          gems: number
+          gold: number
+          id: string
+          intelligence: number
+          level: number
+          rank: string
+          selected_card_frame: string | null
+          sense: number
+          strength: number
+          total_xp: number
+          unlocked_card_frames: string[] | null
+          unlocked_classes: string[] | null
+          updated_at: string | null
+          user_id: string
+          vitality: number
+        }
+        Insert: {
+          agility?: number
+          available_points?: number
+          created_at?: string | null
+          credits?: number
+          gems?: number
+          gold?: number
+          id?: string
+          intelligence?: number
+          level?: number
+          rank?: string
+          selected_card_frame?: string | null
+          sense?: number
+          strength?: number
+          total_xp?: number
+          unlocked_card_frames?: string[] | null
+          unlocked_classes?: string[] | null
+          updated_at?: string | null
+          user_id: string
+          vitality?: number
+        }
+        Update: {
+          agility?: number
+          available_points?: number
+          created_at?: string | null
+          credits?: number
+          gems?: number
+          gold?: number
+          id?: string
+          intelligence?: number
+          level?: number
+          rank?: string
+          selected_card_frame?: string | null
+          sense?: number
+          strength?: number
+          total_xp?: number
+          unlocked_card_frames?: string[] | null
+          unlocked_classes?: string[] | null
+          updated_at?: string | null
+          user_id?: string
+          vitality?: number
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar: string | null
+          created_at: string | null
+          discord_id: string | null
+          hunter_name: string
+          id: string
+          is_public: boolean | null
+          title: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          avatar?: string | null
+          created_at?: string | null
+          discord_id?: string | null
+          hunter_name?: string
+          id?: string
+          is_public?: boolean | null
+          title?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          avatar?: string | null
+          created_at?: string | null
+          discord_id?: string | null
+          hunter_name?: string
+          id?: string
+          is_public?: boolean | null
+          title?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       redemption_codes: {
         Row: {
           code: string
@@ -147,14 +249,42 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
+      app_role: "admin" | "moderator" | "user"
       supporter_tier:
         | "e_rank"
         | "d_rank"
@@ -289,6 +419,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      app_role: ["admin", "moderator", "user"],
       supporter_tier: [
         "e_rank",
         "d_rank",
