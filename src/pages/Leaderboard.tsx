@@ -8,7 +8,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Trophy, Medal, Crown, Globe, Calendar, Target, User, TrendingUp, Swords } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
 
 interface LeaderboardEntry {
   rank: number;
@@ -176,12 +175,8 @@ const Leaderboard = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Leaderboard | Solo Leveling System</title>
-        <meta name="description" content="Compete with hunters worldwide. Global, weekly, and rank-based leaderboards." />
-      </Helmet>
-
       <main className="md:pl-[70px] pt-16 pb-8 px-4 min-h-screen">
+
         <div className="max-w-4xl mx-auto space-y-6">
           {/* Header */}
           <div className="text-center space-y-2">
