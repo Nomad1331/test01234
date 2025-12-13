@@ -43,6 +43,14 @@ All notable changes to the Solo Leveling System will be documented in this file.
 - Updated `src/components/AppSidebar.tsx` - Added UserMenu to header
 - Database tables: profiles, player_stats, user_roles with RLS
 
+### Setup Notes
+- **Discord OAuth Setup Required**: 
+  1. Go to [Discord Developer Portal](https://discord.com/developers/applications)
+  2. Create new application → OAuth2 → Copy Client ID & Secret
+  3. Add redirect URL: `https://gdkpmyznxfthobxpyryx.supabase.co/auth/v1/callback`
+  4. In Supabase Dashboard → Authentication → Providers → Discord → Paste credentials
+  5. Set Site URL in Authentication → URL Configuration
+
 ## [1.28.9] - 2025-12-12
 
 ### Fixed
