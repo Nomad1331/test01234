@@ -2,6 +2,14 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [2.1.1] - 2025-12-13
+
+### Fixed
+- **Leaderboard Data Fetching**: Fixed "Could not find a relationship between player_stats and profiles" error
+  - Changed from Supabase foreign key join to manual two-query approach
+  - Fetches public profiles first, then player_stats for those users
+  - Properly joins data client-side with user_id map
+
 ## [2.1.0] - 2025-12-13
 
 ### Added - Phase 2: Leaderboards

@@ -51,25 +51,31 @@ const Leaderboard = () => {
   const fetchLeaderboard = async () => {
     setLoading(true);
     try {
-      // Build query based on leaderboard type
+      // Fetch public profiles first
+      const { data: publicProfiles, error: profilesError } = await supabase
+        .from('profiles')
+        .select('user_id, hunter_name')
+        .eq('is_public', true);
+
+      if (profilesError) {
+        console.error('Error fetching profiles:', profilesError);
+        return;
+      }
+
+      const publicUserIds = publicProfiles?.map(p => p.user_id) || [];
+      
+      if (publicUserIds.length === 0) {
+        setEntries([]);
+        setUserPosition(null);
+        setLoading(false);
+        return;
+      }
+
+      // Build query for player stats of public users
       let query = supabase
         .from('player_stats')
-        .select(`
-          user_id,
-          level,
-          total_xp,
-          rank,
-          strength,
-          agility,
-          intelligence,
-          vitality,
-          sense,
-          profiles!inner (
-            hunter_name,
-            is_public
-          )
-        `)
-        .eq('profiles.is_public', true);
+        .select('user_id, level, total_xp, rank, strength, agility, intelligence, vitality, sense')
+        .in('user_id', publicUserIds);
 
       // Filter by rank for rank-based leaderboard
       if (leaderboardType === 'rank') {
@@ -85,7 +91,6 @@ const Leaderboard = () => {
           query = query.order('total_xp', { ascending: false });
           break;
         case 'power':
-          // We'll sort by total_xp as a proxy since power is calculated
           query = query.order('total_xp', { ascending: false });
           break;
       }
@@ -99,13 +104,16 @@ const Leaderboard = () => {
         return;
       }
 
+      // Create a map of user_id to hunter_name
+      const profileMap = new Map(publicProfiles?.map(p => [p.user_id, p.hunter_name]) || []);
+
       // Transform and calculate power
       let leaderboardData: LeaderboardEntry[] = (data || []).map((entry, index) => {
         const power = entry.strength + entry.agility + entry.intelligence + entry.vitality + entry.sense;
         return {
           rank: index + 1,
           userId: entry.user_id,
-          hunterName: (entry.profiles as any)?.hunter_name || 'Unknown Hunter',
+          hunterName: profileMap.get(entry.user_id) || 'Unknown Hunter',
           level: entry.level,
           totalXp: entry.total_xp,
           playerRank: entry.rank,
