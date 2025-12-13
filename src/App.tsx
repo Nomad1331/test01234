@@ -20,6 +20,7 @@ import FAQ from "./pages/FAQ";
 import Contact from "./pages/Contact";
 import Analytics from "./pages/Analytics";
 import Achievements from "./pages/Achievements";
+import Leaderboard from "./pages/Leaderboard";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 import { useAchievements } from "./hooks/useAchievements";
@@ -71,6 +72,7 @@ const AppContent = () => {
         <Route path="/customize" element={<Customize />} />
         <Route path="/analytics" element={<Analytics />} />
         <Route path="/achievements" element={<Achievements />} />
+        <Route path="/leaderboard" element={<Leaderboard />} />
         <Route path="/supporters" element={<Supporters />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/contact" element={<Contact />} />
